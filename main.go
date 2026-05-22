@@ -30,6 +30,8 @@ type Choice struct {
 	Message Message `json:"message"`
 }
 
+const promptPrefix = "Be brief.\n\n"
+
 func main() {
 	model := flag.String("model", "mistral-small-latest", "Mistral model to use")
 	flag.Parse()
@@ -49,7 +51,7 @@ func main() {
 	req := Request{
 		Model: *model,
 		Messages: []Message{
-			{Role: "user", Content: prompt},
+			{Role: "user", Content: promptPrefix + prompt},
 		},
 	}
 
